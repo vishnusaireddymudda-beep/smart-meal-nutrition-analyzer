@@ -1,0 +1,122 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Meal Nutrition Analyzer</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      margin: 0;
+      color: #333;
+    }
+    header {
+      background: #2e7d32;
+      color: white;
+      padding: 25px;
+      text-align: center;
+    }
+    section {
+      max-width: 900px;
+      margin: 30px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      color: #2e7d32;
+    }
+    input[type="file"] {
+      margin: 15px 0;
+    }
+    button {
+      background: #2e7d32;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #1b5e20;
+    }
+    .result {
+      margin-top: 25px;
+      padding: 20px;
+      background: #e8f5e9;
+      border-radius: 8px;
+      display: none;
+    }
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: #2e7d32;
+      color: white;
+      margin-top: 40px;
+    }
+    img {
+      max-width: 100%;
+      border-radius: 8px;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body><header>
+  <h1>AI-Based Smart Meal Nutrition Analyzer</h1>
+  <p>Upload your meal photo to know Carbohydrates, Proteins & Fats</p>
+</header><section>
+  <h2>Upload Meal Image</h2>
+  <p>Take a photo of your meal before eating and upload it to analyze nutritional content.</p>  <input type="file" id="mealImage" accept="image/*" />
+  <br />
+  <button onclick="analyzeMeal()">Analyze Nutrition</button>  <img id="preview" />  <div class="result" id="result">
+    <h2>Nutritional Analysis (Estimated)</h2>
+    <ul>
+      <li><strong>Calories:</strong> 520 kcal</li>
+      <li><strong>Carbohydrates:</strong> 65 g</li>
+      <li><strong>Proteins:</strong> 28 g</li>
+      <li><strong>Fats:</strong> 18 g</li>
+      <li><strong>Fiber:</strong> 9 g</li>
+    </ul>
+    <p><strong>AI Suggestion:</strong> Balanced meal. Add more vegetables for better fiber intake.</p>
+  </div>
+</section><section>
+  <h2>How It Works</h2>
+  <ol>
+    <li>User captures a photo of the meal</li>
+    <li>Image is uploaded to the system</li>
+    <li>AI identifies food items using computer vision</li>
+    <li>Nutritional values are calculated using databases</li>
+    <li>User receives instant nutrition report</li>
+  </ol>
+</section><section>
+  <h2>Future Scope</h2>
+  <ul>
+    <li>Real-time AI food recognition</li>
+    <li>Exact portion size detection</li>
+    <li>Personalized diet plans</li>
+    <li>Health tracking integration</li>
+  </ul>
+</section><footer>
+  <p>Developed by Mudda Vishnu Sai | Introduction to AI & Applications</p>
+</footer><script>
+  function analyzeMeal() {
+    const fileInput = document.getElementById('mealImage');
+    const result = document.getElementById('result');
+    const preview = document.getElementById('preview');
+
+    if (fileInput.files.length === 0) {
+      alert('Please upload a meal image');
+      return;
+    }
+
+    const file = fileInput.files[0];
+    preview.src = URL.createObjectURL(file);
+    preview.style.display = 'block';
+
+    // Simulated AI output (for academic demo)
+    result.style.display = 'block';
+  }
+</script></body>
+</html>
